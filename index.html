@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q1: Fundamentals of the World Wide Web</title>
+<style>
+  :root{
+    --primary:#1a5276;
+    --accent:#2e86c1;
+    --light:#eaf2f8;
+    --dark:#17202a;
+    --client:#28a745;
+    --server:#e67e22;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    margin:0;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.6;
+  }
+  header{
+    background:linear-gradient(120deg,var(--primary),var(--accent));
+    color:#fff;
+    padding:40px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 10px;font-size:2.2rem;}
+  header p{margin:0;font-size:1.1rem;opacity:.9;}
+  nav{
+    background:var(--dark);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+  nav a{
+    color:#fff;
+    text-decoration:none;
+    padding:14px 18px;
+    font-size:.95rem;
+  }
+  nav a:hover{background:var(--accent);}
+  main{max-width:1000px;margin:0 auto;padding:30px 20px;}
+  section{
+    background:#fff;
+    border-radius:10px;
+    padding:25px 30px;
+    margin-bottom:30px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    scroll-margin-top:60px;
+  }
+  h2{
+    color:var(--primary);
+    border-bottom:3px solid var(--accent);
+    padding-bottom:8px;
+  }
+  h3{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;margin:15px 0;}
+  th,td{border:1px solid #ccc;padding:10px;text-align:left;}
+  th{background:var(--primary);color:#fff;}
+  tr:nth-child(even){background:#f4f8fb;}
+  .diagram{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .box{
+    border:2px solid var(--accent);
+    background:var(--light);
+    padding:15px 20px;
+    border-radius:8px;
+    text-align:center;
+    min-width:120px;
+  }
+  .arrow{font-size:1.8rem;color:var(--primary);}
+  .url-diagram{
+    font-family:'Courier New',monospace;
+    background:var(--dark);
+    color:#00ff9d;
+    padding:20px;
+    border-radius:8px;
+    overflow-x:auto;
+    font-size:1rem;
+  }
+  .url-part{position:relative;display:inline-block;margin:0 2px;}
+  .url-labels{display:flex;flex-wrap:wrap;gap:15px;margin-top:15px;}
+  .label-item{
+    background:var(--light);
+    color:var(--dark);
+    border-left:4px solid var(--accent);
+    padding:8px 12px;
+    border-radius:4px;
+    font-size:.9rem;
+  }
+  .compare{display:flex;gap:20px;flex-wrap:wrap;}
+  .compare .col{
+    flex:1;
+    min-width:250px;
+    border-radius:8px;
+    padding:15px;
+  }
+  .client-col{background:#eafaf1;border:2px solid var(--client);}
+  .server-col{background:#fdf2e9;border:2px solid var(--server);}
+  .layers{display:flex;flex-direction:column;gap:6px;max-width:400px;margin:15px auto;}
+  .layer{
+    background:var(--accent);
+    color:#fff;
+    padding:10px;
+    text-align:center;
+    border-radius:6px;
+  }
+  footer{
+    text-align:center;
+    padding:20px;
+    color:#666;
+    font-size:.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fundamentals of the World Wide Web</h1>
+  <p>Prepared for: New Educational Institution Website Project | U21CS501 - Web Technology</p>
+</header>
+
+<nav>
+  <a href="#internet">Internet</a>
+  <a href="#network">Networking</a>
+  <a href="#url">URL Structure</a>
+  <a href="#domain">Domain Name</a>
+  <a href="#browsers">Browsers &amp; Servers</a>
+  <a href="#working">How a Website Works</a>
+  <a href="#scripting">Client vs Server Scripting</a>
+</nav>
+
+<main>
+
+  <section id="internet">
+    <h2>1. Internet Overview</h2>
+    <p>The <strong>Internet</strong> is a vast, global network of interconnected computer networks that
+    communicate using a common set of protocols, primarily <strong>TCP/IP</strong> (Transmission Control
+    Protocol / Internet Protocol). It allows millions of devices worldwide — computers, servers, mobile
+    phones, and IoT devices — to exchange data such as text, images, video, and audio.</p>
+    <div class="diagram">
+      <div class="box">💻 User Device</div>
+      <div class="arrow">⇄</div>
+      <div class="box">📡 ISP</div>
+      <div class="arrow">⇄</div>
+      <div class="box">🌐 Internet Backbone</div>
+      <div class="arrow">⇄</div>
+      <div class="box">🖥️ Remote Server</div>
+    </div>
+    <p>The <strong>World Wide Web (WWW)</strong> is a service that runs <em>on top of</em> the Internet.
+    While the Internet is the physical/logical infrastructure, the Web is a system of interlinked
+    hypertext documents (webpages) accessed via browsers using the HTTP/HTTPS protocol.</p>
+  </section>
+
+  <section id="network">
+    <h2>2. Fundamental Computer Network Concepts</h2>
+    <ul>
+      <li><strong>Node:</strong> Any device connected to the network (computer, router, server).</li>
+      <li><strong>Protocol:</strong> A set of rules governing data exchange (e.g., HTTP, TCP/IP, FTP).</li>
+      <li><strong>IP Address:</strong> A unique numerical identifier assigned to each device on a network.</li>
+      <li><strong>Bandwidth:</strong> The maximum rate of data transfer across a network path.</li>
+      <li><strong>LAN / WAN:</strong> Local Area Network (small, e.g., a college campus) vs Wide Area
+      Network (large, e.g., the Internet itself).</li>
+    </ul>
+    <h3>Simplified Network Layer Flow</h3>
+    <div class="layers">
+      <div class="layer">Application Layer (HTTP, FTP, SMTP)</div>
+      <div class="layer">Transport Layer (TCP/UDP)</div>
+      <div class="layer">Network Layer (IP)</div>
+      <div class="layer">Physical / Link Layer (Ethernet, Wi-Fi)</div>
+    </div>
+  </section>
+
+  <section id="url">
+    <h2>3. URL and its Structure</h2>
+    <p>A <strong>URL (Uniform Resource Locator)</strong> is the address used to locate a resource on the web.</p>
+    <div class="url-diagram">
+      https://www.kpriet.ac.in:443/admissions/apply.html?year=2026&sec=A#form
+    </div>
+    <div class="url-labels">
+      <div class="label-item"><strong>https</strong> — Protocol/Scheme</div>
+      <div class="label-item"><strong>www.kpriet.ac.in</strong> — Domain / Host</div>
+      <div class="label-item"><strong>443</strong> — Port Number</div>
+      <div class="label-item"><strong>/admissions/apply.html</strong> — Path to resource</div>
+      <div class="label-item"><strong>?year=2026&amp;sec=A</strong> — Query Parameters</div>
+      <div class="label-item"><strong>#form</strong> — Fragment/Anchor</div>
+    </div>
+  </section>
+
+  <section id="domain">
+    <h2>4. Domain Name</h2>
+    <p>A <strong>Domain Name</strong> is a human-readable address (e.g., <code>kpriet.ac.in</code>) that
+    maps to a numeric IP address through the <strong>Domain Name System (DNS)</strong>, which acts like
+    the "phone book" of the Internet.</p>
+    <div class="diagram">
+      <div class="box">User types<br><strong>kpriet.ac.in</strong></div>
+      <div class="arrow">→</div>
+      <div class="box">DNS Server<br>Lookup</div>
+      <div class="arrow">→</div>
+      <div class="box">IP Address<br>203.0.113.5</div>
+      <div class="arrow">→</div>
+      <div class="box">Website<br>Loads</div>
+    </div>
+    <table>
+      <tr><th>Domain Type</th><th>Example</th><th>Usage</th></tr>
+      <tr><td>.com</td><td>example.com</td><td>Commercial organizations</td></tr>
+      <tr><td>.edu / .ac.in</td><td>kpriet.ac.in</td><td>Educational institutions</td></tr>
+      <tr><td>.org</td><td>example.org</td><td>Non-profit organizations</td></tr>
+      <tr><td>.gov</td><td>example.gov</td><td>Government bodies</td></tr>
+    </table>
+  </section>
+
+  <section id="browsers">
+    <h2>5. Web Browsers and Web Servers</h2>
+    <div class="diagram">
+      <div class="box">🌍 Web Browser<br><small>(Client)</small><br>Chrome, Firefox, Edge</div>
+      <div class="arrow">HTTP Request →</div>
+      <div class="box">🖧 Web Server<br><small>(Host)</small><br>Apache, Nginx, IIS</div>
+    </div>
+    <div class="diagram">
+      <div class="box">🖧 Web Server</div>
+      <div class="arrow">← HTTP Response (HTML/CSS/JS)</div>
+      <div class="box">🌍 Web Browser</div>
+    </div>
+    <p>A <strong>web browser</strong> is client-side software that requests, receives, and renders web
+    pages for the user. A <strong>web server</strong> is software (and hardware) that stores website
+    files and responds to browser requests by sending back the requested resources.</p>
+  </section>
+
+  <section id="working">
+    <h2>6. Working Principle of a Website</h2>
+    <ol>
+      <li>User enters a URL in the browser's address bar.</li>
+      <li>Browser sends the domain name to a <strong>DNS server</strong> to resolve the IP address.</li>
+      <li>Browser sends an <strong>HTTP/HTTPS request</strong> to the web server at that IP.</li>
+      <li>Server processes the request (may query a database) and sends back an <strong>HTTP response</strong>
+      containing HTML, CSS, JS, and media files.</li>
+      <li>Browser <strong>renders</strong> the received files into the visible webpage.</li>
+    </ol>
+  </section>
+
+  <section id="scripting">
+    <h2>7. Client-side vs Server-side Scripting</h2>
+    <div class="compare">
+      <div class="col client-col">
+        <h3>Client-side Scripting</h3>
+        <ul>
+          <li>Executes in the user's <strong>browser</strong></li>
+          <li>Examples: JavaScript, CSS animations</li>
+          <li>Used for interactivity, form validation, DOM manipulation</li>
+          <li>Faster response (no server round-trip needed)</li>
+          <li>Source code is visible to the user</li>
+        </ul>
+      </div>
+      <div class="col server-col">
+        <h3>Server-side Scripting</h3>
+        <ul>
+          <li>Executes on the <strong>web server</strong></li>
+          <li>Examples: PHP, Node.js, Python (Django/Flask), ASP.NET</li>
+          <li>Used for database access, authentication, business logic</li>
+          <li>More secure (source hidden from client)</li>
+          <li>Generates dynamic content sent as plain HTML to the browser</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Assignment 1 - Question 1 | U21CS501 Web Technology | KPR Institute of Engineering and Technology
+</footer>
+
+</body>
+</html>
